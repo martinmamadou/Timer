@@ -1,0 +1,73 @@
+<div class="timer-container">
+  <div class="timer-display">
+    <div class="round-counter">
+      <span class="round-label">{{ isRestTime ? 'Repos' : 'Round' }}</span>
+      <span class="round-number">{{ roundDisplay }}</span>
+      <span class="completed-rounds">Terminés: {{ completedRounds }}</span>
+    </div>
+    
+    <div class="timer-circle">
+      <div class="progress-ring">
+        <svg class="progress-svg" viewBox="0 0 300 300">
+          <circle
+            class="progress-ring-bg"
+            cx="150"
+            cy="150"
+            r="120"
+            stroke-width="8"
+          />
+          <circle
+            class="progress-ring-fill"
+            [class.rest-time]="isRestTime"
+            cx="150"
+            cy="150"
+            r="120"
+            stroke-width="8"
+            [style.stroke-dasharray]="'2 * Math.PI * 120'"
+            [style.stroke-dashoffset]="'(2 * Math.PI * 120) * (1 - progressPercentage / 100)'"
+          />
+        </svg>
+      </div>
+      
+      <div class="time-display">
+        <span class="time-text">{{ formattedTime }}</span>
+        <span class="time-label">{{ isRestTime ? 'Temps de repos' : 'Temps restant' }}</span>
+      </div>
+    </div>
+    
+    <div class="timer-status">
+      <div class="status-indicator" [class.running]="isRunning" [class.rest]="isRestTime">
+        <span class="status-dot"></span>
+        <span class="status-text">
+          {{ isRunning ? (isRestTime ? 'Repos en cours...' : 'Round en cours...') : 'En attente' }}
+        </span>
+      </div>
+    </div>
+  </div>
+  
+  <div class="timer-controls">
+    <button 
+      class="control-btn start-btn" 
+      (click)="startTimer()"
+      [disabled]="isRunning"
+      [class.active]="isRunning">
+      <span class="btn-icon">▶️</span>
+      <span class="btn-text">Démarrer</span>
+    </button>
+    
+    <button 
+      class="control-btn pause-btn" 
+      (click)="pauseTimer()"
+      [disabled]="!isRunning">
+      <span class="btn-icon">⏸️</span>
+      <span class="btn-text">Pause</span>
+    </button>
+    
+    <button 
+      class="control-btn reset-btn" 
+      (click)="resetTimer()">
+      <span class="btn-icon">🔄</span>
+      <span class="btn-text">Reset</span>
+    </button>
+  </div>
+</div> 

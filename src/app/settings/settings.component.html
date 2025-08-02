@@ -1,0 +1,117 @@
+<div class="settings-container">
+  <div class="settings-header">
+    <h2>Configuration du Timer</h2>
+    <p>Définissez les paramètres de vos rounds de boxe</p>
+  </div>
+  
+  <div class="settings-content">
+    <div class="setting-group">
+      <label class="setting-label">Durée du round</label>
+      <div class="duration-display">
+        <span class="duration-text">{{ formattedDuration }}</span>
+      </div>
+      
+      <div class="slider-container">
+        <input 
+          type="range" 
+          min="1" 
+          max="30" 
+          [(ngModel)]="roundDuration"
+          (input)="onDurationChange()"
+          class="duration-slider">
+        <div class="slider-labels">
+          <span>1 min</span>
+          <span>30 min</span>
+        </div>
+      </div>
+      
+      <div class="preset-grid">
+        <button 
+          *ngFor="let preset of presetDurations"
+          class="preset-btn"
+          [class.active]="roundDuration === preset.value"
+          (click)="onPresetSelect(preset.value)">
+          {{ preset.name }}
+        </button>
+      </div>
+    </div>
+    
+    <div class="setting-group">
+      <label class="setting-label">Temps de repos</label>
+      <div class="duration-display">
+        <span class="duration-text">{{ formattedRestDuration }}</span>
+      </div>
+      
+      <div class="slider-container">
+        <input 
+          type="range" 
+          min="0.5" 
+          max="5" 
+          step="0.5"
+          [(ngModel)]="restDuration"
+          (input)="onRestDurationChange()"
+          class="duration-slider">
+        <div class="slider-labels">
+          <span>30s</span>
+          <span>5 min</span>
+        </div>
+      </div>
+      
+      <div class="preset-grid">
+        <button 
+          *ngFor="let preset of presetRestDurations"
+          class="preset-btn"
+          [class.active]="restDuration === preset.value"
+          (click)="onPresetRestSelect(preset.value)">
+          {{ preset.name }}
+        </button>
+      </div>
+    </div>
+    
+    <div class="setting-group">
+      <label class="setting-label">Nombre total de rounds</label>
+      <div class="rounds-display">
+        <span class="rounds-text">{{ totalRounds }} rounds</span>
+      </div>
+      
+      <div class="slider-container">
+        <input 
+          type="range" 
+          min="1" 
+          max="20" 
+          [(ngModel)]="totalRounds"
+          (input)="onTotalRoundsChange()"
+          class="duration-slider">
+        <div class="slider-labels">
+          <span>1</span>
+          <span>20</span>
+        </div>
+      </div>
+      
+      <div class="preset-grid">
+        <button 
+          *ngFor="let preset of presetTotalRounds"
+          class="preset-btn"
+          [class.active]="totalRounds === preset.value"
+          (click)="onPresetRoundsSelect(preset.value)">
+          {{ preset.name }}
+        </button>
+      </div>
+    </div>
+    
+    <div class="setting-group">
+      <div class="info-card">
+        <div class="info-icon">ℹ️</div>
+        <div class="info-content">
+          <h3>Conseils</h3>
+          <ul>
+            <li>3 minutes est la durée standard pour un round de boxe</li>
+            <li>1 minute de repos entre les rounds est recommandé</li>
+            <li>Les sons se déclenchent aux 3 dernières secondes</li>
+            <li>Le compteur affiche le round actuel / total</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </div>
+</div> 
