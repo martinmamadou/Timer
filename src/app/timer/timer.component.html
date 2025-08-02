@@ -1,4 +1,11 @@
 <div class="timer-container">
+  <div class="timer-header">
+    <button class="settings-btn" routerLink="/settings">
+      <span class="settings-icon">⚙️</span>
+      <span class="settings-text">Paramètres</span>
+    </button>
+  </div>
+  
   <div class="timer-display">
     <div class="round-counter">
       <span class="round-label">{{ isRestTime ? 'Repos' : 'Round' }}</span>
@@ -47,26 +54,17 @@
   
   <div class="timer-controls">
     <button 
-      class="control-btn start-btn" 
-      (click)="startTimer()"
-      [disabled]="isRunning"
+      class="control-btn toggle-btn" 
+      (click)="isRunning ? pauseTimer() : startTimer()"
       [class.active]="isRunning">
-      <span class="btn-icon">▶️</span>
-      <span class="btn-text">Démarrer</span>
-    </button>
-    
-    <button 
-      class="control-btn pause-btn" 
-      (click)="pauseTimer()"
-      [disabled]="!isRunning">
-      <span class="btn-icon">⏸️</span>
-      <span class="btn-text">Pause</span>
+      <span class="btn-icon">{{ isRunning ? '⏸' : '▶' }}</span>
+      <span class="btn-text">{{ isRunning ? 'Pause' : 'Démarrer' }}</span>
     </button>
     
     <button 
       class="control-btn reset-btn" 
       (click)="resetTimer()">
-      <span class="btn-icon">🔄</span>
+      <span class="btn-icon">↺</span>
       <span class="btn-text">Reset</span>
     </button>
   </div>
