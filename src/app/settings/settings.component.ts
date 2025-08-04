@@ -32,10 +32,10 @@ export class SettingsComponent implements OnInit {
   ];
 
   presetTotalRounds = [
-    { name: '6 rounds', value: 6 },
-    { name: '8 rounds', value: 8 },
+    { name: '3 rounds', value: 3 },
+    { name: '5 rounds', value: 5 },
     { name: '10 rounds', value: 10 },
-    { name: '12 rounds', value: 12 }
+    { name: '15 rounds', value: 15 }
   ];
 
   ngOnInit() {
